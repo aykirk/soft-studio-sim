@@ -22,6 +22,8 @@
 
 ## 验收
 
+Demo 整包勾选（冻结 + 核心环 + 商店前置）：[`DEMO_ACCEPTANCE.md`](DEMO_ACCEPTANCE.md)。
+
 - [x] 开业后侧栏默认收起，办公室为主锚  
 - [x] 点竖 tab 展开面板；再点同一 tab 收起  
 - [x] 接单成功切到项目并展开面板  

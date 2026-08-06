@@ -370,6 +370,7 @@ autowrap_mode = 3
 [node name="EventChoices" type="VBoxContainer" parent="ModalLayer/EventPanel/EventV"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="AchPanel" type="PanelContainer" parent="ModalLayer"]
 unique_name_in_owner = true
@@ -390,22 +391,29 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="AchTitle" type="Label" parent="ModalLayer/AchPanel/AchV"]
+[node name="AchHeader" type="HBoxContainer" parent="ModalLayer/AchPanel/AchV"]
 layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AchTitle" type="Label" parent="ModalLayer/AchPanel/AchV/AchHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
 text = "成就 / Achievements"
+
+[node name="AchClose" type="Button" parent="ModalLayer/AchPanel/AchV/AchHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+text = "✕"
 
 [node name="AchGrid" type="GridContainer" parent="ModalLayer/AchPanel/AchV"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 columns = 4
-
-[node name="AchClose" type="Button" parent="ModalLayer/AchPanel/AchV"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "✕"
 
 [node name="TrainPick" type="PanelContainer" parent="ModalLayer"]
 unique_name_in_owner = true

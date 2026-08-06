@@ -677,20 +677,71 @@ func _ui_icon(kind: String, px: int = 16) -> Texture2D:
 func _style_icon_button(b: Button, icon_kind: String = "") -> void:
 	if b == null:
 		return
-	var normal := _style_box_from("res://assets/ui/ui_btn_normal.png")
-	var hover := _style_box_from("res://assets/ui/ui_btn_hover.png")
-	var pressed := _style_box_from("res://assets/ui/ui_btn_pressed.png")
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_font_size_override("font_size", FS_BTN)
-	b.add_theme_color_override("font_color", Color(0.98, 0.96, 0.92))
-	b.add_theme_color_override("font_hover_color", Color(0.12, 0.14, 0.16))
-	b.add_theme_color_override("font_pressed_color", Color(0.95, 0.95, 0.95))
+	_apply_primary_btn_chrome(b)
 	if icon_kind != "":
 		b.icon = _ui_icon(icon_kind, 16)
 		b.expand_icon = true
 		b.add_theme_constant_override("icon_max_width", 18)
+
+
+func _apply_primary_btn_chrome(b: Button) -> void:
+	## Design-ref raised amber bevel (texture).
+	var pad := Vector4(10, 10, 6, 8)
+	b.add_theme_stylebox_override("normal", _style_box_from("res://assets/ui/ui_btn_normal.png", pad))
+	b.add_theme_stylebox_override("hover", _style_box_from("res://assets/ui/ui_btn_hover.png", pad))
+	b.add_theme_stylebox_override("pressed", _style_box_from("res://assets/ui/ui_btn_pressed.png", pad))
+	b.add_theme_font_size_override("font_size", FS_BTN)
+	b.add_theme_color_override("font_color", Color(0.98, 0.96, 0.92))
+	b.add_theme_color_override("font_hover_color", Color(0.14, 0.12, 0.1))
+	b.add_theme_color_override("font_pressed_color", Color(0.98, 0.96, 0.92))
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+
+
+func _apply_ghost_btn_chrome(b: Button) -> void:
+	## Dark purple-grey recessed bevel for close / secondary.
+	var pad := Vector4(8, 8, 5, 6)
+	var ghost_n := "res://assets/ui/ui_btn_ghost_normal.png"
+	var ghost_h := "res://assets/ui/ui_btn_ghost_hover.png"
+	var ghost_p := "res://assets/ui/ui_btn_ghost_pressed.png"
+	if _load_tex(ghost_n) == null:
+		b.add_theme_stylebox_override("normal", _bevel_flat_style("ghost", "normal", pad))
+		b.add_theme_stylebox_override("hover", _bevel_flat_style("ghost", "hover", pad))
+		b.add_theme_stylebox_override("pressed", _bevel_flat_style("ghost", "pressed", pad))
+	else:
+		b.add_theme_stylebox_override("normal", _style_box_from(ghost_n, pad))
+		b.add_theme_stylebox_override("hover", _style_box_from(ghost_h, pad))
+		b.add_theme_stylebox_override("pressed", _style_box_from(ghost_p, pad))
+	b.add_theme_font_size_override("font_size", FS_BTN)
+	b.add_theme_color_override("font_color", Color(0.92, 0.9, 0.95))
+	b.add_theme_color_override("font_hover_color", Color(1.0, 0.98, 0.95))
+	b.add_theme_color_override("font_pressed_color", Color(0.85, 0.84, 0.9))
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+
+
+## Side/modal row actions — same chrome as MicroBar; never stretch with tall labels.
+func _style_compact_action_button(b: Button, icon_kind: String = "", min_size := Vector2(72, 36)) -> void:
+	if b == null:
+		return
+	_style_icon_button(b, icon_kind)
+	b.custom_minimum_size = min_size
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	b.add_theme_constant_override("h_separation", 4)
+	b.add_theme_font_size_override("font_size", FS_BTN)
+
+
+func _style_ghost_button(b: Button, min_size := Vector2(32, 28)) -> void:
+	if b == null:
+		return
+	_apply_ghost_btn_chrome(b)
+	b.custom_minimum_size = min_size
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.focus_mode = Control.FOCUS_NONE
 
 
 func _style_side_tab_buttons() -> void:
@@ -767,31 +818,77 @@ func _update_office_bg() -> void:
 		_last_office_phase = ph
 
 
-func _style_box_from(path: String) -> StyleBoxTexture:
+func _style_box_from(path: String, pad := Vector4(8, 8, 5, 6)) -> StyleBoxTexture:
 	var sb := StyleBoxTexture.new()
 	var tex := _load_tex(path)
 	if tex:
 		sb.texture = tex
-	sb.texture_margin_left = 6
-	sb.texture_margin_right = 6
-	sb.texture_margin_top = 4
-	sb.texture_margin_bottom = 4
+	## 9-slice keeps bevel rim/highlight when stretched.
+	sb.texture_margin_left = 8
+	sb.texture_margin_right = 8
+	sb.texture_margin_top = 6
+	sb.texture_margin_bottom = 8
+	sb.content_margin_left = pad.x
+	sb.content_margin_right = pad.y
+	sb.content_margin_top = pad.z
+	sb.content_margin_bottom = pad.w
+	return sb
+
+
+## Flat bevel fallback / accent faces (event choices): dark rim + thick bottom.
+func _bevel_flat_style(kind: String, state: String, pad := Vector4(12, 12, 8, 10)) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	var face := Color(0.91, 0.48, 0.17)
+	var outline := Color(0.16, 0.11, 0.07)
+	match kind:
+		"warn":
+			face = Color(0.92, 0.72, 0.22)
+		"ok":
+			face = Color(0.32, 0.62, 0.44)
+		"danger":
+			face = Color(0.78, 0.34, 0.3)
+		"ghost":
+			face = Color(0.23, 0.21, 0.28)
+			outline = Color(0.12, 0.1, 0.14)
+		_:
+			pass
+	var raised := state != "pressed"
+	if state == "hover" and kind != "ghost":
+		face = face.lightened(0.12)
+	elif state == "hover" and kind == "ghost":
+		face = face.lightened(0.1)
+	if not raised:
+		face = face.darkened(0.12)
+	sb.bg_color = face
+	sb.border_color = outline
+	sb.border_width_left = 2
+	sb.border_width_right = 2
+	sb.border_width_top = 2
+	sb.border_width_bottom = 4 if raised else 2
+	sb.set_corner_radius_all(5)
+	if raised and kind != "ghost":
+		sb.shadow_color = Color(0, 0, 0, 0.35)
+		sb.shadow_size = 2
+		sb.shadow_offset = Vector2(0, 2)
+	elif kind == "ghost" and raised:
+		## Slight inset feel via top-heavy border.
+		sb.border_width_top = 3
+		sb.border_width_bottom = 2
+	sb.content_margin_left = pad.x
+	sb.content_margin_right = pad.y
+	sb.content_margin_top = pad.z
+	sb.content_margin_bottom = pad.w
 	return sb
 
 
 func _style_action_buttons() -> void:
-	var normal := _style_box_from("res://assets/ui/ui_btn_normal.png")
-	var hover := _style_box_from("res://assets/ui/ui_btn_hover.png")
-	var pressed := _style_box_from("res://assets/ui/ui_btn_pressed.png")
-	for b in [lang_btn, ach_btn, ach_close, pause_btn, speed1_btn, speed2_btn, speed3_btn]:
+	for b in [lang_btn, ach_btn, pause_btn, speed1_btn, speed2_btn, speed3_btn]:
 		if b == null:
 			continue
-		b.add_theme_stylebox_override("normal", normal)
-		b.add_theme_stylebox_override("hover", hover)
-		b.add_theme_stylebox_override("pressed", pressed)
-		b.add_theme_color_override("font_color", Color(0.98, 0.96, 0.92))
-		b.add_theme_color_override("font_hover_color", Color(0.12, 0.14, 0.16))
-		b.add_theme_color_override("font_pressed_color", Color(0.95, 0.95, 0.95))
+		_apply_primary_btn_chrome(b)
+	if ach_close:
+		_style_ghost_button(ach_close, Vector2(32, 28))
+		ach_close.text = "✕"
 
 
 func _texture_panel_style(path: String, pad := Vector4(10, 10, 8, 8)) -> StyleBox:
@@ -868,8 +965,7 @@ func _style_overlay_panels() -> void:
 	if ach_close:
 		ach_close.text = "✕"
 		ach_close.tooltip_text = _t("关闭", "Close")
-		ach_close.custom_minimum_size = Vector2(0, 36)
-		_style_icon_button(ach_close)
+		_style_ghost_button(ach_close, Vector2(32, 28))
 	for b in [btn_again, btn_to_title, btn_wishlist]:
 		if b:
 			_style_icon_button(b)
@@ -921,18 +1017,45 @@ func _style_modal_titles() -> void:
 func _style_modal_choice_button(b: Button, accent: String = "") -> void:
 	if b == null:
 		return
-	_style_icon_button(b)
-	b.custom_minimum_size = Vector2(0, maxf(b.custom_minimum_size.y, 44.0))
-	b.add_theme_font_size_override("font_size", FS_BTN)
+	## Event / bailout / train choices — accent bevel faces (design-ref chunky raised).
+	var kind := "primary"
 	match accent:
 		"danger":
-			b.modulate = Color(1.15, 0.85, 0.8)
+			kind = "danger"
 		"warn":
-			b.modulate = Color(1.15, 1.05, 0.75)
+			kind = "warn"
 		"ok":
-			b.modulate = Color(0.9, 1.1, 0.95)
+			kind = "ok"
+		"ghost":
+			kind = "ghost"
+		"primary", "":
+			kind = "primary"
 		_:
-			b.modulate = Color.WHITE
+			kind = "primary"
+	var pad := Vector4(14, 14, 10, 12)
+	if kind == "primary":
+		_apply_primary_btn_chrome(b)
+		## Roomier pad for two-line choice labels.
+		var n := _style_box_from("res://assets/ui/ui_btn_normal.png", pad)
+		var h := _style_box_from("res://assets/ui/ui_btn_hover.png", pad)
+		var p := _style_box_from("res://assets/ui/ui_btn_pressed.png", pad)
+		b.add_theme_stylebox_override("normal", n)
+		b.add_theme_stylebox_override("hover", h)
+		b.add_theme_stylebox_override("pressed", p)
+	else:
+		b.add_theme_stylebox_override("normal", _bevel_flat_style(kind, "normal", pad))
+		b.add_theme_stylebox_override("hover", _bevel_flat_style(kind, "hover", pad))
+		b.add_theme_stylebox_override("pressed", _bevel_flat_style(kind, "pressed", pad))
+		b.add_theme_color_override("font_color", Color(0.98, 0.96, 0.92))
+		b.add_theme_color_override("font_hover_color", Color(1.0, 0.98, 0.94))
+		b.add_theme_color_override("font_pressed_color", Color(0.95, 0.93, 0.9))
+	b.modulate = Color.WHITE
+	b.custom_minimum_size = Vector2(0, maxf(b.custom_minimum_size.y, 52.0))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.add_theme_font_size_override("font_size", FS_BTN)
+	b.add_theme_constant_override("h_separation", 6)
 
 
 func _build_micro_bar() -> void:
@@ -1607,7 +1730,7 @@ func _on_bailout_needed(deficit: int, lives_left: int) -> void:
 	]
 	for o in opts:
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(0, 44)
+		b.custom_minimum_size = Vector2(0, 52)
 		b.text = o["zh"] if lang_zh else o["en"]
 		_style_modal_choice_button(b, str(o["accent"]))
 		b.pressed.connect(_choose_bailout.bind(str(o["id"])))
@@ -1656,7 +1779,7 @@ func _show_train_pick() -> void:
 		train_list.add_child(b)
 	var cancel := Button.new()
 	cancel.text = _t("取消", "Cancel")
-	_style_modal_choice_button(cancel, "warn")
+	_style_modal_choice_button(cancel, "ghost")
 	cancel.pressed.connect(func ():
 		train_pick.visible = false
 		_set_modal_dim(false)
@@ -1799,8 +1922,8 @@ func _ensure_side_panel_chrome() -> void:
 	close_btn.name = "SideClose"
 	close_btn.text = "✕"
 	close_btn.tooltip_text = _t("关闭面板", "Close panel")
-	close_btn.custom_minimum_size = Vector2(36, 32)
 	close_btn.focus_mode = Control.FOCUS_NONE
+	_style_ghost_button(close_btn, Vector2(32, 28))
 	close_btn.pressed.connect(func ():
 		_collapse_side_panel()
 		_side_tab_auto = false
@@ -2418,11 +2541,12 @@ func _on_event(event: Dictionary, project_id: String) -> void:
 			continue
 		var choice: Dictionary = event[key]
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(0, 48)
+		b.custom_minimum_size = Vector2(0, 56)
 		var label := str(choice.get("label" if lang_zh else "label_en", choice.get("label", key)))
 		var blurb := _choice_effect_blurb(choice.get("effects", {}))
 		b.text = label if blurb == "" else "%s\n%s" % [label, blurb]
-		var accent := "ok" if key == "choice_a" else ("warn" if key == "choice_b" else "danger")
+		## First option = primary amber; others warn/danger accents.
+		var accent := "primary" if key == "choice_a" else ("warn" if key == "choice_b" else "danger")
 		_style_modal_choice_button(b, accent)
 		b.pressed.connect(_choose_event.bind(key))
 		event_choices.add_child(b)
@@ -2846,8 +2970,7 @@ func _rebuild_offers() -> void:
 		row.add_child(lbl)
 		var acc := Button.new()
 		acc.text = _t("接", "OK")
-		acc.custom_minimum_size = Vector2(52, 32)
-		_style_icon_button(acc, "accept")
+		_style_compact_action_button(acc, "accept", Vector2(52, 36))
 		if is_grey:
 			acc.text = _t("赌", "Risk")
 			acc.modulate = Color(1.15, 0.85, 0.55)
@@ -2860,8 +2983,7 @@ func _rebuild_offers() -> void:
 		row.add_child(acc)
 		var rej := Button.new()
 		rej.text = _t("拒", "No")
-		rej.custom_minimum_size = Vector2(52, 32)
-		_style_icon_button(rej, "reject")
+		_style_compact_action_button(rej, "reject", Vector2(52, 36))
 		rej.pressed.connect(func (): state.reject_project(p["id"]))
 		row.add_child(rej)
 		var card := PanelContainer.new()
@@ -2916,6 +3038,7 @@ func _rebuild_side_gigs() -> void:
 		row.add_child(lbl)
 		var go := Button.new()
 		go.text = _t("老板干", "Boss go")
+		_style_compact_action_button(go, "", Vector2(76, 36))
 		go.disabled = not boss_ok
 		var gid := str(g["id"])
 		go.pressed.connect(func (): state.start_side_gig(gid, "S00"))
@@ -3134,7 +3257,7 @@ func _make_tech_card(n: Dictionary) -> PanelContainer:
 
 	# Action row — fixed height so select/deselect never reflows the card.
 	var action := HBoxContainer.new()
-	action.custom_minimum_size = Vector2(0, 30)
+	action.custom_minimum_size = Vector2(0, 36)
 	action.add_theme_constant_override("separation", 6)
 	var st := Label.new()
 	st.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -3190,9 +3313,7 @@ func _make_tech_card(n: Dictionary) -> PanelContainer:
 	if status == "available":
 		var go := Button.new()
 		go.text = _t("派", "Go")
-		go.custom_minimum_size = Vector2(56, 28)
-		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		_style_icon_button(go, "people")
+		_style_compact_action_button(go, "people", Vector2(52, 36))
 		go.disabled = match_block
 		if match_block:
 			go.tooltip_text = match_reason
@@ -3204,9 +3325,7 @@ func _make_tech_card(n: Dictionary) -> PanelContainer:
 	elif status == "paused":
 		var go := Button.new()
 		go.text = _t("续", "Go")
-		go.custom_minimum_size = Vector2(56, 28)
-		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		_style_icon_button(go, "overtime")
+		_style_compact_action_button(go, "overtime", Vector2(52, 36))
 		go.disabled = match_block
 		if match_block:
 			go.tooltip_text = match_reason
@@ -3640,8 +3759,8 @@ func _rebuild_staff_card() -> void:
 	var card_close := Button.new()
 	card_close.text = "✕"
 	card_close.tooltip_text = _t("关闭", "Close")
-	card_close.custom_minimum_size = Vector2(28, 26)
 	card_close.focus_mode = Control.FOCUS_NONE
+	_style_ghost_button(card_close, Vector2(32, 28))
 	card_close.pressed.connect(func ():
 		call_deferred("_clear_staff_selection")
 	)
@@ -3676,10 +3795,9 @@ func _rebuild_staff_card() -> void:
 	row.add_theme_constant_override("separation", 6)
 	root.add_child(row)
 	var idle := Button.new()
-	idle.custom_minimum_size = Vector2(88, 36)
 	idle.text = _t("摸鱼", "Idle")
 	idle.set_meta("desk_drop_idle", true)
-	_style_icon_button(idle, "idle")
+	_style_compact_action_button(idle, "idle", Vector2(76, 36))
 	var sid := selected_staff_id
 	idle.pressed.connect(func ():
 		if selected_staff_id == "" or selected_staff_id != sid:
@@ -3691,13 +3809,12 @@ func _rebuild_staff_card() -> void:
 	row.add_child(idle)
 	if state.can_fire_staff(sid):
 		var fire_btn := Button.new()
-		fire_btn.custom_minimum_size = Vector2(120, 36)
 		var sev: int = int(state.severance_for_staff(s))
 		if str(s.get("role", "")) == "ai":
 			fire_btn.text = _t("注销", "Off")
 		else:
 			fire_btn.text = _t("裁 −%dk" % sev, "Fire −%dk" % sev)
-		_style_icon_button(fire_btn, "fire")
+		_style_compact_action_button(fire_btn, "fire", Vector2(100, 36))
 		fire_btn.modulate = Color(1.0, 0.78, 0.72)
 		fire_btn.clip_text = true
 		fire_btn.pressed.connect(func ():
@@ -5059,7 +5176,7 @@ func _rebuild_roster() -> void:
 		if state.can_approve_raise(sid):
 			var rb := Button.new()
 			rb.text = _t("加薪", "Raise")
-			rb.custom_minimum_size = Vector2(44, 28)
+			_style_compact_action_button(rb, "", Vector2(56, 36))
 			rb.modulate = Color(0.75, 0.95, 0.8)
 			rb.tooltip_text = _t("涨薪 +%dk" % state.raise_bump_amount(s), "+%dk wage" % state.raise_bump_amount(s))
 			rb.pressed.connect(func ():
@@ -5074,8 +5191,7 @@ func _rebuild_roster() -> void:
 			else:
 				b.text = _t("裁", "Fire")
 				b.tooltip_text = _t("遣散费 %dk" % state.severance_for_staff(s), "Severance %dk" % state.severance_for_staff(s))
-			b.custom_minimum_size = Vector2(44, 30)
-			_style_icon_button(b, "fire")
+			_style_compact_action_button(b, "fire", Vector2(52, 36))
 			b.modulate = Color(1.0, 0.78, 0.72)
 			b.pressed.connect(func ():
 				if state.fire_staff(sid):
@@ -5154,6 +5270,12 @@ func _rebuild_hires() -> void:
 			info.clip_text = true
 			info.add_theme_font_size_override("font_size", FS_BODY)
 			row.add_child(info)
+			var b := Button.new()
+			b.text = _t("录用", "Hire")
+			_style_compact_action_button(b, "hire", Vector2(72, 36))
+			var tid := str(t["id"])
+			b.pressed.connect(_try_hire.bind(tid))
+			row.add_child(b)
 			body.add_child(row)
 			if str(t.get("role", "")) == "ai":
 				var warn := Label.new()
@@ -5161,13 +5283,6 @@ func _rebuild_hires() -> void:
 				warn.add_theme_font_size_override("font_size", FS_CAPTION)
 				warn.add_theme_color_override("font_color", Color(1.0, 0.55, 0.4))
 				body.add_child(warn)
-			var b := Button.new()
-			b.text = _t("录用", "Hire")
-			b.custom_minimum_size = Vector2(0, 34)
-			_style_icon_button(b, "hire")
-			var tid := str(t["id"])
-			b.pressed.connect(_try_hire.bind(tid))
-			body.add_child(b)
 			hire_box.add_child(card)
 	_rebuild_roster()
 

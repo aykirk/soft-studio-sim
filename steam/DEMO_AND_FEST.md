@@ -1,5 +1,7 @@
 # Demo / Next Fest 执行备忘
 
+垂直切片试玩勾选表：[`docs/DEMO_ACCEPTANCE.md`](../docs/DEMO_ACCEPTANCE.md)。
+
 ## 何时开商店页
 
 垂直切片试玩通过后（约第 8–10 周），再：

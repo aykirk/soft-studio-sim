@@ -12,19 +12,23 @@ EXPORT = ROOT / "art" / "export" / "ui"
 GODOT = ROOT / "game" / "assets" / "ui"
 SRC_NOTE = ROOT / "art" / "src" / "ui_NOTES.md"
 
-OUTLINE = (0x14, 0x18, 0x1C, 255)
+OUTLINE = (0x2A, 0x1C, 0x12, 255)  # warm dark brown rim (ref bevel)
 OFFICE = (0x2B, 0x3A, 0x4A, 255)
 OFFICE_DK = (0x1E, 0x29, 0x34, 255)
 OFFICE_LT = (0x3D, 0x50, 0x64, 255)
-ORANGE = (0xE8, 0x7B, 0x2C, 255)
-ORANGE_DK = (0xC0, 0x60, 0x18, 255)
+ORANGE = (0xF0, 0x8A, 0x28, 255)
+ORANGE_DK = (0xA8, 0x52, 0x12, 255)
+ORANGE_HI = (0xFF, 0xD0, 0x58, 255)
 GREEN = (0x3F, 0xA6, 0x6B, 255)
 GREEN_DK = (0x2E, 0x7A, 0x4E, 255)
 RED = (0xD9, 0x4A, 0x4A, 255)
 PAPER = (0xF4, 0xF0, 0xE8, 255)
 PAPER_DK = (0xD8, 0xD0, 0xC0, 255)
-GOLD = (0xE0, 0xC0, 0x40, 255)
-GOLD_DK = (0xB0, 0x90, 0x20, 255)
+GOLD = (0xF0, 0xC8, 0x40, 255)
+GOLD_DK = (0xA0, 0x78, 0x18, 255)
+GHOST = (0x3A, 0x36, 0x48, 255)
+GHOST_DK = (0x28, 0x24, 0x34, 255)
+GHOST_LT = (0x52, 0x4C, 0x62, 255)
 WHITE = (0xFF, 0xFF, 0xFF, 255)
 TRANS = (0, 0, 0, 0)
 
@@ -49,40 +53,73 @@ def save(name: str, img: Image.Image) -> None:
 
 
 def paint_frame() -> Image.Image:
+    """Dark translucent side-panel chrome — keep readable with white HUD text."""
     img = Image.new("RGBA", (48, 48), TRANS)
     fill(img, 0, 0, 47, 47, OUTLINE)
-    fill(img, 1, 1, 46, 46, OFFICE)
-    fill(img, 2, 2, 45, 45, PAPER)
-    fill(img, 3, 3, 44, 3, PAPER_DK)
-    fill(img, 3, 44, 44, 44, PAPER_DK)
-    fill(img, 3, 3, 3, 44, PAPER_DK)
-    fill(img, 44, 3, 44, 44, PAPER_DK)
-    fill(img, 4, 4, 43, 8, OFFICE)
-    fill(img, 5, 5, 42, 7, ORANGE)
-    for x, y in ((0, 0), (36, 0), (0, 36), (36, 36)):
-        put(img, x + 11, y + 11, OFFICE_LT)
+    fill(img, 1, 1, 46, 46, OFFICE_DK)
+    fill(img, 2, 2, 45, 45, (0x1A, 0x22, 0x2A, 230))
+    fill(img, 3, 3, 44, 6, ORANGE_DK)
+    fill(img, 4, 4, 43, 5, ORANGE)
     return img
 
 
-def paint_btn(state: str) -> Image.Image:
-    img = Image.new("RGBA", (72, 20), TRANS)
-    if state == "normal":
-        face, hi, lo = ORANGE, GOLD, ORANGE_DK
-    elif state == "hover":
-        face, hi, lo = GOLD, WHITE, GOLD_DK
+def _round_corners(img: Image.Image, r: int = 3) -> None:
+    """Knock out sharp corners for chunky pixel roundness."""
+    w, h = img.width, img.height
+    for cx, cy, dx, dy in (
+        (0, 0, 1, 1),
+        (w - 1, 0, -1, 1),
+        (0, h - 1, 1, -1),
+        (w - 1, h - 1, -1, -1),
+    ):
+        for i in range(r):
+            for j in range(r - i):
+                put(img, cx + dx * i, cy + dy * j, TRANS)
+
+
+def paint_btn(state: str, kind: str = "primary") -> Image.Image:
+    """Raised 3D bevel: dark rim, top highlight, thick bottom shadow (design ref)."""
+    img = Image.new("RGBA", (72, 24), TRANS)
+    if kind == "ghost":
+        if state == "normal":
+            face, hi, lo = GHOST, GHOST_DK, GHOST_LT  # recessed: dark top, light bottom
+        elif state == "hover":
+            face, hi, lo = GHOST_LT, GHOST, (0x68, 0x60, 0x78, 255)
+        else:
+            face, hi, lo = GHOST_DK, GHOST_DK, GHOST
+        raised = state != "pressed"
+        inverted = True
     else:
-        face, hi, lo = ORANGE_DK, ORANGE, OFFICE_DK
-    fill(img, 0, 0, 71, 19, OUTLINE)
-    fill(img, 1, 1, 70, 18, face)
-    if state != "pressed":
-        fill(img, 2, 2, 69, 4, hi)
-        fill(img, 2, 16, 69, 17, lo)
+        inverted = False
+        if state == "normal":
+            face, hi, lo = ORANGE, ORANGE_HI, ORANGE_DK
+        elif state == "hover":
+            face, hi, lo = GOLD, WHITE, GOLD_DK
+        else:
+            face, hi, lo = ORANGE_DK, ORANGE, (0x6A, 0x32, 0x0A, 255)
+        raised = state != "pressed"
+
+    # Outer rim
+    fill(img, 0, 0, 71, 23, OUTLINE)
+    fill(img, 1, 1, 70, 22, face)
+    if raised:
+        # Top highlight band (2px)
+        fill(img, 2, 2, 69, 3, hi if not inverted else lo)
+        # Thick bottom extrusion (3px)
+        fill(img, 2, 19, 69, 21, lo if not inverted else hi)
+        # Side bevels
+        for y in range(2, 22):
+            put(img, 2, y, hi if not inverted else GHOST_DK)
+            put(img, 69, y, lo if not inverted else GHOST_LT)
+        # Soft face mid-tone strip under highlight
+        lift = (min(255, face[0] + 18), min(255, face[1] + 14), min(255, face[2] + 8), face[3])
+        fill(img, 3, 4, 68, 5, lift)
     else:
-        fill(img, 2, 2, 69, 18, lo)
-        fill(img, 3, 3, 68, 15, face)
-    for y in range(2, 18):
-        put(img, 2, y, hi if state != "pressed" else lo)
-        put(img, 69, y, lo)
+        # Pressed: inset face, no bottom extrusion
+        fill(img, 2, 2, 69, 21, lo)
+        fill(img, 3, 4, 68, 18, face)
+        fill(img, 3, 4, 68, 5, lo)
+    _round_corners(img, 3)
     return img
 
 
@@ -131,35 +168,15 @@ def paint_icon_energy() -> Image.Image:
 
 
 def paint_card_bg() -> Image.Image:
+    """Dark list-card plate for leads/projects (white body text)."""
     img = Image.new("RGBA", (120, 64), TRANS)
     fill(img, 0, 0, 119, 63, OUTLINE)
-    fill(img, 1, 1, 118, 62, PAPER)
-    fill(img, 2, 2, 117, 16, OFFICE)
-    fill(img, 3, 3, 116, 4, OFFICE_LT)
-    fill(img, 4, 4, 35, 14, OUTLINE)
-    fill(img, 5, 5, 34, 13, OFFICE_LT)
-    fill(img, 40, 5, 110, 8, PAPER_DK)
-    fill(img, 40, 10, 95, 12, OFFICE_LT)
-    fill(img, 4, 20, 115, 28, PAPER_DK)
-    fill(img, 6, 22, 50, 26, OFFICE_LT)
-    fill(img, 54, 22, 90, 26, GREEN_DK)
-    fill(img, 94, 22, 112, 26, ORANGE_DK)
-    fill(img, 4, 32, 115, 46, PAPER_DK)
-    fill(img, 6, 34, 110, 36, PAPER)
-    fill(img, 6, 38, 100, 40, PAPER)
-    fill(img, 6, 42, 80, 44, PAPER)
-    fill(img, 4, 50, 22, 60, OUTLINE)
-    fill(img, 5, 51, 21, 59, OFFICE_LT)
-    fill(img, 24, 50, 42, 60, OUTLINE)
-    fill(img, 25, 51, 41, 59, GREEN)
-    fill(img, 44, 50, 62, 60, OUTLINE)
-    fill(img, 45, 51, 61, 59, ORANGE)
-    fill(img, 70, 50, 92, 60, OUTLINE)
-    fill(img, 71, 51, 91, 59, GREEN)
-    fill(img, 72, 52, 90, 53, (0x6E, 0xC8, 0x90, 255))
-    fill(img, 96, 50, 115, 60, OUTLINE)
-    fill(img, 97, 51, 114, 59, RED)
-    fill(img, 98, 52, 113, 53, (0xF0, 0x80, 0x80, 255))
+    fill(img, 1, 1, 118, 62, OFFICE_DK)
+    fill(img, 2, 2, 117, 61, (0x22, 0x2A, 0x34, 240))
+    fill(img, 2, 2, 117, 8, ORANGE_DK)
+    fill(img, 3, 3, 116, 6, ORANGE)
+    fill(img, 4, 12, 36, 36, OUTLINE)
+    fill(img, 5, 13, 35, 35, OFFICE_LT)
     return img
 
 
@@ -168,20 +185,24 @@ def main() -> None:
     save("ui_btn_normal.png", paint_btn("normal"))
     save("ui_btn_hover.png", paint_btn("hover"))
     save("ui_btn_pressed.png", paint_btn("pressed"))
+    save("ui_btn_ghost_normal.png", paint_btn("normal", "ghost"))
+    save("ui_btn_ghost_hover.png", paint_btn("hover", "ghost"))
+    save("ui_btn_ghost_pressed.png", paint_btn("pressed", "ghost"))
     save("icon_cash.png", paint_icon_cash())
     save("icon_rep.png", paint_icon_rep())
     save("icon_energy.png", paint_icon_energy())
     save("card_bg.png", paint_card_bg())
 
-    preview = Image.new("RGBA", (420, 460), OFFICE)
+    preview = Image.new("RGBA", (420, 520), OFFICE)
     preview.paste(paint_frame().resize((96, 96), Image.Resampling.NEAREST), (12, 12))
-    preview.paste(paint_btn("normal").resize((216, 60), Image.Resampling.NEAREST), (130, 12))
-    preview.paste(paint_btn("hover").resize((216, 60), Image.Resampling.NEAREST), (130, 80))
-    preview.paste(paint_btn("pressed").resize((216, 60), Image.Resampling.NEAREST), (130, 148))
+    preview.paste(paint_btn("normal").resize((216, 72), Image.Resampling.NEAREST), (130, 12))
+    preview.paste(paint_btn("hover").resize((216, 72), Image.Resampling.NEAREST), (130, 92))
+    preview.paste(paint_btn("pressed").resize((216, 72), Image.Resampling.NEAREST), (130, 172))
+    preview.paste(paint_btn("normal", "ghost").resize((216, 72), Image.Resampling.NEAREST), (130, 252))
     preview.paste(paint_icon_cash().resize((48, 48), Image.Resampling.NEAREST), (360, 12))
     preview.paste(paint_icon_rep().resize((48, 48), Image.Resampling.NEAREST), (360, 70))
     preview.paste(paint_icon_energy().resize((48, 48), Image.Resampling.NEAREST), (360, 128))
-    preview.paste(paint_card_bg().resize((360, 192), Image.Resampling.NEAREST), (30, 240))
+    preview.paste(paint_card_bg().resize((360, 192), Image.Resampling.NEAREST), (30, 340))
     path = EXPORT / "ui_preview_x4.png"
     preview.save(path)
     print("wrote", path.relative_to(ROOT))
@@ -189,7 +210,8 @@ def main() -> None:
     SRC_NOTE.write_text(
         "# UI 终稿\n\n"
         "- `ui_frame.png` 48×48，九宫参考角 12px\n"
-        "- `ui_btn_{normal,hover,pressed}.png` 72×20\n"
+        "- `ui_btn_{normal,hover,pressed}.png` 72×24 主按钮 bevel\n"
+        "- `ui_btn_ghost_{normal,hover,pressed}.png` 72×24 关闭/次级凹面\n"
         "- `icon_{cash,rep,energy}.png` 12×12\n"
         "- `card_bg.png` 120×64 项目卡底板\n"
         "- 脚本：`tools/paint_ui.py`\n"
