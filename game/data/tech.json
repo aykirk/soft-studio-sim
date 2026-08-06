@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "note": "资质 cert_level 0–3；require_roles / min_level / min_skill 控制谁能开研发；focus 影响老板出身成功率",
+  "nodes": [
+    {
+      "id": "T01",
+      "name": "工位规范手册",
+      "name_en": "Desk Norms Playbook",
+      "tier": 1,
+      "focus": "office",
+      "prereqs": [],
+      "cost": 5,
+      "weeks": 1,
+      "risk": 0.10,
+      "require_roles": ["boss", "dev", "hybrid", "pm", "qa", "design"],
+      "min_level": 1,
+      "min_skill": {},
+      "blurb_zh": "把「能跑就行」写成可复制的习惯。解锁一键派活。",
+      "blurb_en": "Turn 'it works' into habits. Unlocks auto-assign.",
+      "rewards": {
+        "cert": 0,
+        "reputation": 1,
+        "unlock_tag": "norms"
+      }
+    },
+    {
+      "id": "T07",
+      "name": "商务线索作战手册",
+      "name_en": "Sales Lead Playbook",
+      "tier": 1,
+      "focus": "sales",
+      "prereqs": ["T01"],
+      "cost": 7,
+      "weeks": 1,
+      "risk": 0.12,
+      "require_roles": ["sales", "boss", "hybrid", "pm"],
+      "min_level": 1,
+      "min_skill": {
+        "lead": 1
+      },
+      "blurb_zh": "跟进话术与报价模板。解锁商务主动接单。",
+      "blurb_en": "Follow-ups & quote templates. Unlocks sales auto-close.",
+      "rewards": {
+        "cert": 0,
+        "reputation": 1,
+        "unlock_tag": "sales_ops"
+      }
+    },
+    {
+      "id": "T02",
+      "name": "可复用组件库",
+      "name_en": "Reusable Component Kit",
+      "tier": 1,
+      "focus": "eng",
+      "prereqs": ["T01"],
+      "cost": 8,
+      "weeks": 1,
+      "risk": 0.15,
+      "require_roles": ["dev", "design", "hybrid", "boss", "ai"],
+      "min_level": 1,
+      "min_skill": {},
+      "blurb_zh": "按钮、表格、登录页不再从零画。",
+      "blurb_en": "Buttons, tables, login — no more from scratch.",
+      "rewards": {
+        "cert": 1,
+        "reputation": 1,
+        "unlock_tag": "components"
+      }
+    },
+    {
+      "id": "T03",
+      "name": "自动化测试基线",
+      "name_en": "Automation Test Baseline",
+      "tier": 2,
+      "focus": "qa",
+      "prereqs": ["T01"],
+      "cost": 10,
+      "weeks": 1,
+      "risk": 0.18,
+      "require_roles": ["qa", "dev", "hybrid", "ai", "boss"],
+      "min_level": 1,
+      "min_skill": {},
+      "blurb_zh": "提交前先让机器人骂你一顿。",
+      "blurb_en": "Let the bots yell at you before clients do.",
+      "rewards": {
+        "cert": 1,
+        "reputation": 1,
+        "unlock_tag": "qa_auto"
+      }
+    },
+    {
+      "id": "T04",
+      "name": "云原生交付流水线",
+      "name_en": "Cloud Delivery Pipeline",
+      "tier": 2,
+      "focus": "data",
+      "prereqs": ["T02"],
+      "cost": 14,
+      "weeks": 1,
+      "risk": 0.22,
+      "require_roles": ["dev", "hybrid", "ai", "boss"],
+      "min_level": 2,
+      "min_skill": {
+        "dev": 2
+      },
+      "blurb_zh": "一键部署，顺带摸清数仓门道。",
+      "blurb_en": "One-click deploy — and a foot in data warehouses.",
+      "rewards": {
+        "cert": 1,
+        "reputation": 1,
+        "unlock_tag": "big_data"
+      }
+    },
+    {
+      "id": "T05",
+      "name": "AI 辅助研发试点",
+      "name_en": "AI-Assisted R&D Pilot",
+      "tier": 2,
+      "focus": "algo",
+      "prereqs": ["T03"],
+      "cost": 12,
+      "weeks": 1,
+      "risk": 0.26,
+      "require_roles": ["dev", "ai", "hybrid", "boss"],
+      "min_level": 2,
+      "min_skill": {
+        "dev": 2
+      },
+      "blurb_zh": "写得快，也敢接算法试点了。",
+      "blurb_en": "Faster drafts — and courage for ML pilots.",
+      "rewards": {
+        "cert": 0,
+        "reputation": 1,
+        "unlock_tag": "algorithm"
+      }
+    },
+    {
+      "id": "T06",
+      "name": "软企资质冲刺",
+      "name_en": "Studio Cert Sprint",
+      "tier": 3,
+      "focus": "cert",
+      "prereqs": ["T04", "T05"],
+      "cost": 18,
+      "weeks": 2,
+      "risk": 0.24,
+      "require_roles": ["boss", "pm", "dev", "hybrid"],
+      "min_level": 1,
+      "min_skill": {},
+      "blurb_zh": "材料、截图、签字——闯过甲方采购门槛。",
+      "blurb_en": "Docs, screenshots, stamps — clear buyer gates.",
+      "rewards": {
+        "cert": 1,
+        "reputation": 1,
+        "unlock_tag": "certified"
+      }
+    }
+  ]
+}

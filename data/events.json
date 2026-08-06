@@ -1,0 +1,683 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "E01",
+      "title": "就一个小按钮",
+      "title_en": "Just One Tiny Button",
+      "when": "进度>30%",
+      "require_tags": [],
+      "weight": 14,
+      "body": "甲方在群里发来语音：「就加一个导出按钮，半小时的事吧？」产品经理的眼神已经空了。",
+      "body_en": "Client voice note: 'Just add an export button, half an hour right?' Your PM's eyes go empty.",
+      "choice_a": {
+        "label": "接下，算进本期",
+        "label_en": "Accept into this sprint",
+        "effects": {
+          "duration_delta": 1,
+          "quality_risk": 1,
+          "reputation": 0,
+          "delay_chance": 0.25,
+          "delay_weeks": 1
+        },
+        "spawn_followup_chance": 0.2
+      },
+      "choice_b": {
+        "label": "走变更单，加钱或延后",
+        "label_en": "Change order: pay or delay",
+        "effects": {
+          "cash": 5,
+          "reputation": -1,
+          "duration_delta": 0,
+          "ghost_chance": 0.12,
+          "delay_chance": 0.2
+        },
+        "spawn_followup_chance": 0.4
+      },
+      "choice_c": {
+        "label": "硬刚：范围已冻结",
+        "label_en": "Push back: scope frozen",
+        "effects": {
+          "reputation": -2,
+          "staff_mood": -1,
+          "ghost_chance": 0.28,
+          "loyalty_delta": -2
+        }
+      },
+      "comedy_note": "半小时的事，排期墙上多了一列"
+    },
+    {
+      "id": "E02",
+      "title": "周五上线",
+      "title_en": "Ship on Friday",
+      "when": "交付前一回合",
+      "require_tags": [
+        "上线",
+        "赶工",
+        "支付"
+      ],
+      "weight": 12,
+      "body": "甲方群 @所有人：「周末有领导来，能不能今晚先上？」测试用例还亮着红灯。",
+      "body_en": "Client @everyone: 'Leadership visits this weekend—can we ship tonight?' QA is still red.",
+      "choice_a": {
+        "label": "加班上线",
+        "label_en": "Crunch and ship",
+        "effects": {
+          "output_bonus": 0.3,
+          "energy": -2,
+          "quality_risk": 2,
+          "quality_spike_chance": 0.35,
+          "quality_spike": 1
+        }
+      },
+      "choice_b": {
+        "label": "拒绝，下周一",
+        "label_en": "Refuse, Monday",
+        "effects": {
+          "reputation": -1,
+          "duration_delta": 1,
+          "ghost_chance": 0.18,
+          "delay_chance": 0.15
+        }
+      },
+      "choice_c": {
+        "label": "加急费再上",
+        "label_en": "Rush fee, then ship",
+        "effects": {
+          "cash": 8,
+          "energy": -1,
+          "quality_risk": 1,
+          "delay_chance": 0.2
+        }
+      },
+      "comedy_note": "验证码先写死，周一再改"
+    },
+    {
+      "id": "E03",
+      "title": "接口人换了",
+      "title_en": "New Point of Contact",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 10,
+      "body": "原对接人离职。新接口人第一句话：「你们这版和我对的理解不太一样。」文档里的批注突然作废。",
+      "body_en": "Old contact left. New contact: 'My understanding differs.' Every annotated doc is now fiction.",
+      "choice_a": {
+        "label": "重新对齐两天",
+        "label_en": "Re-align for two days",
+        "effects": {
+          "duration_delta": 1,
+          "quality_risk": -1,
+          "delay_chance": 0.15
+        }
+      },
+      "choice_b": {
+        "label": "按原需求硬推",
+        "label_en": "Push original scope",
+        "effects": {
+          "quality_risk": 2,
+          "reputation": -1,
+          "ghost_chance": 0.22,
+          "abandon_chance": 0.08,
+          "delay_chance": 0.25
+        },
+        "spawn_followup_chance": 0.4
+      },
+      "comedy_note": "微信群名从「项目推进」改成了「请多包涵」"
+    },
+    {
+      "id": "E04",
+      "title": "骨干被挖",
+      "title_en": "Poaching Attempt",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 8,
+      "body": "你的主力开发收到竞品 offer。对方薪资写在咖啡厅小票背面，数字很安静，你的心跳很吵。",
+      "body_en": "Your lead dev got a rival offer. Salary on a cafe receipt. Quiet numbers, loud heartbeat.",
+      "choice_a": {
+        "label": "加薪留人",
+        "label_en": "Raise to retain",
+        "effects": {
+          "cash": -12,
+          "staff_mood": 2,
+          "resign_chance": 0.08
+        }
+      },
+      "choice_b": {
+        "label": "放人，招新人顶上",
+        "label_en": "Let go, hire junior",
+        "effects": {
+          "output_penalty": 0.4,
+          "cash": -6,
+          "reputation": 0,
+          "resign_chance": 1.0,
+          "delay_chance": 0.45,
+          "delay_weeks": 1
+        }
+      },
+      "choice_c": {
+        "label": "画饼：期权+称号",
+        "label_en": "Promise title + 'upside'",
+        "effects": {
+          "staff_mood": -1,
+          "quality_risk": 1,
+          "resign_chance": 0.45,
+          "loyalty_delta": -8,
+          "delay_chance": 0.2
+        }
+      },
+      "comedy_note": "工位上多了一盒安慰零食"
+    },
+    {
+      "id": "E05",
+      "title": "验收换人",
+      "title_en": "Acceptance Swap",
+      "when": "进度>70%",
+      "require_tags": [
+        "OA",
+        "大屏",
+        "政企味"
+      ],
+      "weight": 9,
+      "body": "验收当天来的不是对接人，是「临时被拉来的领导」。他问的第一个问题不在任何需求文档里。",
+      "body_en": "A last-minute leader shows up for acceptance. First question isn't in any spec.",
+      "choice_a": {
+        "label": "现场演示补需求",
+        "label_en": "Demo and absorb scope",
+        "effects": {
+          "duration_delta": 1,
+          "energy": -1,
+          "reputation": 1,
+          "delay_chance": 0.3,
+          "delay_weeks": 1
+        }
+      },
+      "choice_b": {
+        "label": "请出示验收清单",
+        "label_en": "Ask for the checklist",
+        "effects": {
+          "reputation": -1,
+          "payment_delay_delta": 1,
+          "ghost_chance": 0.2,
+          "abandon_chance": 0.1
+        },
+        "spawn_followup_chance": 0.4
+      },
+      "comedy_note": "会议室投影还停在欢迎页"
+    },
+    {
+      "id": "E06",
+      "title": "竞品刺激",
+      "title_en": "Competitor Demo FOMO",
+      "when": "任意进度",
+      "require_tags": [
+        "MVP",
+        "电商",
+        "移动端"
+      ],
+      "weight": 9,
+      "body": "甲方转发了一个竞品录屏：「他们有这个动效，我们能不能也来一个？」你的工期没有动效预算。",
+      "body_en": "Client forwards a rival demo: 'They have this animation—can we?' Your schedule has no animation budget.",
+      "choice_a": {
+        "label": "加动效，挤测时间",
+        "label_en": "Add it, steal QA time",
+        "effects": {
+          "duration_delta": 1,
+          "quality_risk": 1,
+          "reputation": 1,
+          "delay_chance": 0.35
+        }
+      },
+      "choice_b": {
+        "label": "用现有交互顶上",
+        "label_en": "Ship existing UX",
+        "effects": {
+          "reputation": -1,
+          "ghost_chance": 0.15
+        }
+      },
+      "comedy_note": "动效需求的标题是「高级感」"
+    },
+    {
+      "id": "E07",
+      "title": "线上事故",
+      "title_en": "Production Incident",
+      "when": "交付后或进度>80%",
+      "require_tags": [
+        "支付",
+        "上线",
+        "运维"
+      ],
+      "weight": 11,
+      "body": "监控群开始刷屏。回滚稳妥但丢脸；热修快但可能再炸一次。",
+      "body_en": "Alerts flood the chat. Rollback is safe and humiliating; hotfix is fast and maybe explosive.",
+      "choice_a": {
+        "label": "立刻回滚",
+        "label_en": "Rollback now",
+        "effects": {
+          "reputation": -1,
+          "quality_risk": -2,
+          "cash": -3,
+          "delay_chance": 0.2
+        }
+      },
+      "choice_b": {
+        "label": "热修硬刚",
+        "label_en": "Hotfix under fire",
+        "effects": {
+          "energy": -2,
+          "quality_risk": 1,
+          "reputation": 1,
+          "quality_spike_chance": 0.4,
+          "abandon_chance": 0.05
+        }
+      },
+      "comedy_note": "事后复盘 PPT 标题：我们学到了什么"
+    },
+    {
+      "id": "E08",
+      "title": "回款拖延",
+      "title_en": "Payment Stall",
+      "when": "交付后待回款",
+      "require_tags": [],
+      "weight": 13,
+      "body": "财务说「发票在领导抽屉里」。工资日在逼近，现金表开始变黄。",
+      "body_en": "Finance says the invoice is 'in leadership's drawer.' Payday approaches. Cash turns amber.",
+      "choice_a": {
+        "label": "商务软磨硬泡",
+        "label_en": "Soft-chase via sales",
+        "effects": {
+          "payment_delay_delta": -1,
+          "staff_mood": -1,
+          "ghost_chance": 0.08
+        }
+      },
+      "choice_b": {
+        "label": "暂停下期需求",
+        "label_en": "Pause next-phase work",
+        "effects": {
+          "reputation": -2,
+          "cash": 0,
+          "payment_delay_delta": -2,
+          "ghost_chance": 0.25,
+          "resign_chance": 0.12
+        }
+      },
+      "choice_c": {
+        "label": "吃进延期，保关系",
+        "label_en": "Absorb delay, keep relationship",
+        "effects": {
+          "reputation": 1,
+          "payment_delay_delta": 1,
+          "delay_chance": 0.1
+        }
+      },
+      "comedy_note": "群昵称改成了「催款专员」"
+    },
+    {
+      "id": "E09",
+      "title": "方案必须写 AI",
+      "title_en": "Proposal Must Say AI",
+      "when": "任意进度",
+      "require_tags": [
+        "AI"
+      ],
+      "weight": 10,
+      "unlock_phase": 2,
+      "body": "客户采购：「页数不重要，关键词要够。AI、大模型、智能化，三个都要有。」",
+      "body_en": "Procurement: 'Page count optional. Keywords mandatory: AI, LLM, intelligent.'",
+      "choice_a": {
+        "label": "包装现有功能为 AI",
+        "label_en": "Rebrand features as AI",
+        "effects": {
+          "reputation": 1,
+          "quality_risk": 1,
+          "quality_spike_chance": 0.3,
+          "ghost_chance": 0.1
+        }
+      },
+      "choice_b": {
+        "label": "认真接入模型，控成本",
+        "label_en": "Real integration, watch cost",
+        "effects": {
+          "cash": -8,
+          "output_bonus": 0.2,
+          "quality_risk": 1,
+          "delay_chance": 0.25
+        }
+      },
+      "comedy_note": "如果语句里出现「赋能」加一分"
+    },
+    {
+      "id": "E10",
+      "title": "AI 提效幻觉",
+      "title_en": "AI Speed Hallucination",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 8,
+      "unlock_phase": 2,
+      "body": "团队用 AI 生成了一大段对接代码，编译过了。联调时对方问：这个字段是哪来的？",
+      "body_en": "AI-spewed integration code compiles. Counterpart asks: where did this field come from?",
+      "choice_a": {
+        "label": "接受提效，加班擦屁股",
+        "label_en": "Keep the speed, clean up later",
+        "effects": {
+          "output_bonus": 0.35,
+          "quality_risk": 2,
+          "energy": -1,
+          "delay_chance": 0.3,
+          "quality_spike_chance": 0.35
+        }
+      },
+      "choice_b": {
+        "label": "回退手写，保住质量",
+        "label_en": "Revert to hand-written",
+        "effects": {
+          "output_penalty": 0.2,
+          "quality_risk": -1,
+          "delay_chance": 0.2
+        }
+      },
+      "comedy_note": "Code review 评论：LGTM（Looks Generated To Me）"
+    },
+    {
+      "id": "E11",
+      "title": "初级岗报价被压",
+      "title_en": "Junior Rates Crushed",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 7,
+      "unlock_phase": 2,
+      "body": "市场上有人用「AI + 实习生」报了你一半的价。客户把比价表发到了群里。",
+      "body_en": "Someone bid half your price with 'AI + interns.' Client drops the comparison sheet in chat.",
+      "choice_a": {
+        "label": "降价抢单",
+        "label_en": "Cut price to win",
+        "effects": {
+          "cash": -10,
+          "reputation": 1,
+          "ghost_chance": 0.05,
+          "abandon_chance": 0.08
+        }
+      },
+      "choice_b": {
+        "label": "转向咨询/集成高价单",
+        "label_en": "Pivot to consulting/integration",
+        "effects": {
+          "reputation": 0,
+          "unlock_hint": "ai_integration",
+          "delay_chance": 0.15
+        }
+      },
+      "comedy_note": "你的报价单多了一行：不含幻觉责任险"
+    },
+    {
+      "id": "E12",
+      "title": "员工 AI 恐慌",
+      "title_en": "Staff AI Panic",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 7,
+      "unlock_phase": 2,
+      "body": "茶水间传言：下个季度要裁初级岗。有人开始偷偷学提示词，有人开始投简历。",
+      "body_en": "Kitchen rumor: juniors next quarter. Some learn prompts; some polish resumes.",
+      "choice_a": {
+        "label": "出资培训 AI 协作",
+        "label_en": "Fund AI-collab training",
+        "effects": {
+          "cash": -10,
+          "staff_mood": 2,
+          "output_bonus": 0.1,
+          "resign_chance": 0.05
+        }
+      },
+      "choice_b": {
+        "label": "开会画饼稳定军心",
+        "label_en": "All-hands pep talk",
+        "effects": {
+          "staff_mood": 0,
+          "reputation": 0,
+          "resign_chance": 0.35,
+          "loyalty_delta": -5
+        }
+      },
+      "comedy_note": "培训标题：和机器人做同事"
+    },
+    {
+      "id": "E13",
+      "title": "投资人咖啡局",
+      "title_en": "Angel Pitch Coffee",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 5,
+      "unlock_phase": 2,
+      "min_reputation": 1,
+      "origin_weight": {
+        "rich_kid": 1.35,
+        "techie": 0.85,
+        "office_drone": 1.0
+      },
+      "body": "一位「懂一点技术」的投资人约你喝手冲。PPT 翻到第三页，对方开始聊估值和对赌——咖啡还没凉。",
+      "body_en": "An 'almost technical' angel buys pour-over. Slide three and they're already on valuation and earn-outs—coffee still hot.",
+      "choice_a": {
+        "label": "收下支票，口头对赌",
+        "label_en": "Take the check, verbal earn-out",
+        "effects": {
+          "cash": 28,
+          "reputation": 1,
+          "staff_mood": 1
+        }
+      },
+      "choice_b": {
+        "label": "只要小额试投",
+        "label_en": "Take a small trial check",
+        "effects": {
+          "cash": 12,
+          "reputation": 1
+        }
+      },
+      "choice_c": {
+        "label": "婉拒，保持独立",
+        "label_en": "Politely stay independent",
+        "effects": {
+          "cash": 0,
+          "reputation": 1,
+          "staff_mood": 1
+        }
+      },
+      "comedy_note": "名片背面写着：下次带数据看板"
+    },
+    {
+      "id": "E14",
+      "title": "合规自律金",
+      "title_en": "Compliance Self-Fine",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 4,
+      "body": "某备案系统弹窗：请补交「软件企业合规自律金」。财务盯着发票抬头，小声说：这……很像罚款。",
+      "body_en": "A filing portal pops: please remit the 'software compliance self-discipline fee.' Finance stares at the invoice—looks a lot like a fine.",
+      "choice_a": {
+        "label": "乖乖交钱消灾",
+        "label_en": "Pay and move on",
+        "effects": {
+          "cash": -8,
+          "reputation": 0
+        }
+      },
+      "choice_b": {
+        "label": "找代理「沟通」减半",
+        "label_en": "Agent 'talks it down' by half",
+        "effects": {
+          "cash": -4,
+          "reputation": -1
+        }
+      },
+      "choice_c": {
+        "label": "硬刚申诉，赌一把",
+        "label_en": "Appeal and gamble",
+        "effects": {
+          "cash": -2,
+          "reputation": -1,
+          "delay_chance": 0.2,
+          "delay_weeks": 1
+        }
+      },
+      "comedy_note": "回执编号比合同号还长"
+    },
+    {
+      "id": "E15",
+      "title": "税务温馨提示",
+      "title_en": "Friendly Tax Nudge",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 5,
+      "unlock_phase": 2,
+      "body": "税局发来「温馨提示」：贵司去年开票略猛，请来喝杯茶。会计已经打开了表格模板。",
+      "body_en": "Tax office sends a 'friendly reminder': your invoicing was spicy last year—come for tea. Accounting already opened the spreadsheet.",
+      "choice_a": {
+        "label": "补税 + 请顾问",
+        "label_en": "Back-tax + hire advisor",
+        "effects": {
+          "cash": -12,
+          "reputation": 1
+        }
+      },
+      "choice_b": {
+        "label": "自己填表糊弄过去",
+        "label_en": "DIY the forms",
+        "effects": {
+          "cash": -5,
+          "reputation": -1,
+          "staff_mood": -1
+        }
+      },
+      "choice_c": {
+        "label": "约会计喝奶茶「优化」",
+        "label_en": "Milk-tea 'optimization' with accountant",
+        "effects": {
+          "cash": -8,
+          "reputation": 0,
+          "delay_chance": 0.15
+        }
+      },
+      "comedy_note": "茶水费单列一行：公关"
+    },
+    {
+      "id": "E16",
+      "title": "甲方误打预付款",
+      "title_en": "Accidental Prepayment",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 6,
+      "body": "客户财务误操作，把下期预付款打过来了。群里开始辩论：要不要主动退回去？",
+      "body_en": "Client finance fat-fingered next phase's prepayment into your account. Chat debate: do we send it back?",
+      "choice_a": {
+        "label": "收下，开票确认",
+        "label_en": "Keep it, invoice properly",
+        "effects": {
+          "cash": 15,
+          "reputation": 1
+        }
+      },
+      "choice_b": {
+        "label": "先用着，月底再对账",
+        "label_en": "Spend first, reconcile later",
+        "effects": {
+          "cash": 10,
+          "reputation": -1,
+          "ghost_chance": 0.1
+        }
+      },
+      "choice_c": {
+        "label": "原路退回装君子",
+        "label_en": "Refund and look noble",
+        "effects": {
+          "cash": 0,
+          "reputation": 2
+        }
+      },
+      "comedy_note": "银行短信比甲方回复还快"
+    },
+    {
+      "id": "E17",
+      "title": "银行小微贷短信",
+      "title_en": "Bank Microloan Ping",
+      "when": "任意进度",
+      "require_tags": [],
+      "weight": 5,
+      "unlock_phase": 2,
+      "origin_weight": {
+        "rich_kid": 0.7,
+        "techie": 1.3,
+        "office_drone": 1.0
+      },
+      "body": "客户经理发来短信：「小微贷额度已批，点链接秒到账。」附件是一张笑得很标准的自拍。",
+      "body_en": "Bank RM texts: 'Microloan pre-approved—tap to fund.' Attached: a very standard smile selfie.",
+      "choice_a": {
+        "label": "贷一笔撑现金流",
+        "label_en": "Take the full buffer loan",
+        "effects": {
+          "cash": 22,
+          "reputation": 0,
+          "staff_mood": 1
+        }
+      },
+      "choice_b": {
+        "label": "只贷一半试试水",
+        "label_en": "Borrow half to test the waters",
+        "effects": {
+          "cash": 10,
+          "reputation": 0
+        }
+      },
+      "choice_c": {
+        "label": "删短信当没看见",
+        "label_en": "Delete and pretend blindness",
+        "effects": {
+          "cash": 0,
+          "reputation": 0
+        }
+      },
+      "comedy_note": "利息说明在第二页，字特别小"
+    },
+    {
+      "id": "E18",
+      "title": "员工仲裁",
+      "title_en": "Labor Arbitration",
+      "when": "裁员后",
+      "require_tags": [],
+      "weight": 0,
+      "manual_only": true,
+      "trigger": "layoff",
+      "body": "{name} 被裁后把工作室告上了劳动仲裁。群里冷场，法务微信弹了红点。",
+      "body_en": "After the layoff, {name} took the studio to labor arbitration. Chat went quiet; legal DMs lit up.",
+      "choice_a": {
+        "label": "和解赔钱了事",
+        "label_en": "Settle — pay them off",
+        "effects": {
+          "cash": -12,
+          "reputation": 0,
+          "staff_mood": 1
+        }
+      },
+      "choice_b": {
+        "label": "硬刚出庭",
+        "label_en": "Fight it in court",
+        "effects": {
+          "cash": -5,
+          "reputation": -2,
+          "staff_mood": -1,
+          "loyalty_delta": -3
+        }
+      },
+      "choice_c": {
+        "label": "花钱请律师压风险",
+        "label_en": "Hire a lawyer",
+        "effects": {
+          "cash": -8,
+          "reputation": -1
+        }
+      },
+      "comedy_note": "仲裁员第一次听说「敏捷裁员」"
+    }
+  ]
+}

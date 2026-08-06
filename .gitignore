@@ -1,0 +1,15 @@
+.godot/
+*.translation
+export_presets.cfg
+.DS_Store
+*.tmp
+docs/paper_prototype_session.md
+.venv/
+__pycache__/
+.tools/
+steam/artwork/capture/
+steam/artwork/trailer/_frames/
+
+# Local exports & screenshots
+build/
+tmp_*.png

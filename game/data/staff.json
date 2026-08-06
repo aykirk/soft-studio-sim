@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "roles": [
+    {
+      "id": "boss",
+      "name": "老板/全栈",
+      "name_en": "Boss",
+      "output_stat": "all",
+      "description": "一人工作室开局；同时推进设计/开发/测试"
+    },
+    {
+      "id": "sales",
+      "name": "商务",
+      "name_en": "Sales",
+      "output_stat": "lead",
+      "description": "每回合提高可刷新线索质量与数量"
+    },
+    {
+      "id": "pm",
+      "name": "产品",
+      "name_en": "PM",
+      "output_stat": "design",
+      "description": "贡献设计/需求点数，降低变更杀伤"
+    },
+    {
+      "id": "dev",
+      "name": "开发",
+      "name_en": "Dev",
+      "output_stat": "dev",
+      "description": "贡献开发点数"
+    },
+    {
+      "id": "qa",
+      "name": "测试",
+      "name_en": "QA",
+      "output_stat": "qa",
+      "description": "贡献测试点数，降低翻车率"
+    },
+    {
+      "id": "design",
+      "name": "设计",
+      "name_en": "Design",
+      "output_stat": "design",
+      "description": "可选岗；大屏/移动端项目更吃香"
+    },
+    {
+      "id": "hybrid",
+      "name": "全能",
+      "name_en": "Hybrid",
+      "output_stat": "multi",
+      "description": "轻量双轨；同时推进指定两条进度轨，略弱于专精"
+    },
+    {
+      "id": "ai",
+      "name": "AI 数字人",
+      "name_en": "AI Avatar",
+      "output_stat": "dev",
+      "description": "便宜高产出；不写测试，每周可能幻觉删库报废项目"
+    }
+  ],
+  "templates": [
+    {
+      "id": "S00",
+      "name": "你（老板）",
+      "name_en": "You (Boss)",
+      "role": "boss",
+      "sprite": "ch_dev_f0",
+      "level": 2,
+      "output": 3,
+      "wage": 0,
+      "energy": 6,
+      "max_energy": 6,
+      "trait": "全栈扛把子",
+      "trait_en": "Full-stack founder"
+    },
+    {
+      "id": "S01",
+      "name": "阿凯",
+      "name_en": "Kai",
+      "role": "sales",
+      "sprite": "ch_sales_f0",
+      "level": 2,
+      "output": 2,
+      "wage": 4,
+      "energy": 5,
+      "trait": "沟通之神",
+      "trait_en": "People person"
+    },
+    {
+      "id": "S02",
+      "name": "小周",
+      "name_en": "Zhou",
+      "role": "dev",
+      "sprite": "ch_dev_f0",
+      "level": 2,
+      "output": 3,
+      "wage": 4,
+      "energy": 4,
+      "trait": "肝",
+      "trait_en": "Crunch tolerant"
+    },
+    {
+      "id": "S03",
+      "name": "阿苗",
+      "name_en": "Miao",
+      "role": "qa",
+      "sprite": "ch_qa_f0",
+      "level": 1,
+      "output": 1,
+      "wage": 2,
+      "energy": 5,
+      "trait": "稳",
+      "trait_en": "Steady"
+    },
+    {
+      "id": "S04",
+      "name": "林林",
+      "name_en": "Lin",
+      "role": "pm",
+      "sprite": "ch_pm_f0",
+      "level": 1,
+      "output": 1,
+      "wage": 3,
+      "energy": 4,
+      "trait": "玻璃心",
+      "trait_en": "Thin-skinned"
+    },
+    {
+      "id": "S05",
+      "name": "老徐",
+      "name_en": "Xu",
+      "role": "dev",
+      "sprite": "ch_dev_alt_orange",
+      "level": 3,
+      "output": 5,
+      "wage": 8,
+      "energy": 3,
+      "trait": "大神",
+      "trait_en": "Ace"
+    },
+    {
+      "id": "S06",
+      "name": "实习小陈",
+      "name_en": "Intern Chen",
+      "role": "dev",
+      "sprite": "ch_dev_alt_purple",
+      "level": 1,
+      "output": 1,
+      "wage": 2,
+      "energy": 5,
+      "trait": "坑货概率",
+      "trait_en": "Chaos intern"
+    },
+    {
+      "id": "S07",
+      "name": "设计师南南",
+      "name_en": "Nan",
+      "role": "design",
+      "sprite": "ch_design_f0",
+      "level": 2,
+      "output": 3,
+      "wage": 4,
+      "energy": 4,
+      "trait": "审美执念",
+      "trait_en": "Pixel pedant"
+    },
+    {
+      "id": "S08",
+      "name": "商务小唐",
+      "name_en": "Tang",
+      "role": "sales",
+      "sprite": "ch_sales_alt_teal",
+      "level": 1,
+      "output": 1,
+      "wage": 2,
+      "energy": 5,
+      "trait": "笑面虎",
+      "trait_en": "Soft closer"
+    },
+    {
+      "id": "S09",
+      "name": "测试阿紫",
+      "name_en": "Zi",
+      "role": "qa",
+      "sprite": "ch_qa_alt_pink",
+      "level": 2,
+      "output": 3,
+      "wage": 4,
+      "energy": 4,
+      "trait": "抓虫狂魔",
+      "trait_en": "Bug sniffer"
+    },
+    {
+      "id": "S10",
+      "name": "全能阿拓",
+      "name_en": "Tuo",
+      "role": "hybrid",
+      "hybrid_tracks": [
+        "dev",
+        "qa"
+      ],
+      "sprite": "ch_dev_f0",
+      "level": 2,
+      "output": 3,
+      "wage": 6,
+      "energy": 4,
+      "trait": "两边都能摸",
+      "trait_en": "Dev+QA swing"
+    },
+    {
+      "id": "S11",
+      "name": "产品设计豆豆",
+      "name_en": "Dou",
+      "role": "hybrid",
+      "hybrid_tracks": [
+        "design",
+        "pm"
+      ],
+      "sprite": "ch_design_f0",
+      "level": 2,
+      "output": 3,
+      "wage": 5,
+      "energy": 4,
+      "trait": "需求审美一体",
+      "trait_en": "PM+Design swing"
+    },
+    {
+      "id": "S20",
+      "name": "数字人·小智",
+      "name_en": "Avatar XiaoZhi",
+      "role": "ai",
+      "sprite": "ch_dev_alt_purple",
+      "level": 2,
+      "output": 6,
+      "wage": 2,
+      "energy": 8,
+      "trait": "幻觉风险",
+      "trait_en": "Hallucination risk",
+      "unlock_phase": 2
+    }
+  ],
+  "starting_staff_ids": [
+    "S00"
+  ]
+}

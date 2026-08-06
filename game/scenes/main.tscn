@@ -1,0 +1,606 @@
+[gd_scene load_steps=2 format=3 uid="uid://6axymqafikiy"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="OfficeBg" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.14, 0.28)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="RootV" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/RootV"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconCash" type="TextureRect" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconRep" type="TextureRect" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Hud" type="Label" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.957, 0.941, 0.91, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "HUD"
+
+[node name="Hint" type="Label" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.78, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "派活人，时间自己走"
+
+[node name="WeekBar" type="ProgressBar" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 18)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="PauseBtn" type="Button" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "❚❚"
+
+[node name="Speed1Btn" type="Button" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "▶"
+
+[node name="Speed2Btn" type="Button" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "▶▶"
+
+[node name="Speed3Btn" type="Button" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "▶▶▶"
+
+[node name="LangBtn" type="Button" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "EN"
+
+[node name="AchBtn" type="Button" parent="Margin/RootV/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "成就"
+
+[node name="MainRow" type="HBoxContainer" parent="Margin/RootV"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="SideRail" type="VBoxContainer" parent="Margin/RootV/MainRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TabLeads" type="Button" parent="Margin/RootV/MainRow/SideRail"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "线索"
+
+[node name="TabProjects" type="Button" parent="Margin/RootV/MainRow/SideRail"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "项目"
+
+[node name="TabPeople" type="Button" parent="Margin/RootV/MainRow/SideRail"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "人事"
+
+[node name="TabRnd" type="Button" parent="Margin/RootV/MainRow/SideRail"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "研发"
+
+[node name="TabLog" type="Button" parent="Margin/RootV/MainRow/SideRail"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "日志"
+
+[node name="SidePanel" type="PanelContainer" parent="Margin/RootV/MainRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SidePages" type="MarginContainer" parent="Margin/RootV/MainRow/SidePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PageLeads" type="ScrollContainer" parent="Margin/RootV/MainRow/SidePanel/SidePages"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Offers" type="VBoxContainer" parent="Margin/RootV/MainRow/SidePanel/SidePages/PageLeads"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PageProjects" type="ScrollContainer" parent="Margin/RootV/MainRow/SidePanel/SidePages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Projects" type="VBoxContainer" parent="Margin/RootV/MainRow/SidePanel/SidePages/PageProjects"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PagePeople" type="ScrollContainer" parent="Margin/RootV/MainRow/SidePanel/SidePages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Hires" type="VBoxContainer" parent="Margin/RootV/MainRow/SidePanel/SidePages/PagePeople"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PageRnd" type="ScrollContainer" parent="Margin/RootV/MainRow/SidePanel/SidePages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="TechTree" type="VBoxContainer" parent="Margin/RootV/MainRow/SidePanel/SidePages/PageRnd"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PageLog" type="MarginContainer" parent="Margin/RootV/MainRow/SidePanel/SidePages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Log" type="RichTextLabel" parent="Margin/RootV/MainRow/SidePanel/SidePages/PageLog"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.957, 0.941, 0.91, 1)
+bbcode_enabled = true
+scroll_following = true
+
+[node name="OfficeStage" type="Control" parent="Margin/RootV/MainRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BoardHost" type="PanelContainer" parent="Margin/RootV/MainRow/OfficeStage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 420.0
+offset_bottom = 160.0
+
+[node name="Board" type="VBoxContainer" parent="Margin/RootV/MainRow/OfficeStage/BoardHost"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="OfficeDecor" type="Control" parent="Margin/RootV/MainRow/OfficeStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Desks" type="Control" parent="Margin/RootV/MainRow/OfficeStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PropBar" type="HBoxContainer" parent="Margin/RootV/MainRow/OfficeStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -52.0
+offset_right = 520.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="MicroBar" type="PanelContainer" parent="Margin/RootV"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MicroRow" type="HBoxContainer" parent="Margin/RootV/MicroBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Staff" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+
+[node name="ModalLayer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 20
+
+[node name="EventPanel" type="PanelContainer" parent="ModalLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -280.0
+offset_right = 340.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EventV" type="VBoxContainer" parent="ModalLayer/EventPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EventTop" type="HBoxContainer" parent="ModalLayer/EventPanel/EventV"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ClientPortrait" type="TextureRect" parent="ModalLayer/EventPanel/EventV/EventTop"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EventArt" type="TextureRect" parent="ModalLayer/EventPanel/EventV/EventTop"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 140)
+layout_mode = 2
+size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EventTitle" type="Label" parent="ModalLayer/EventPanel/EventV"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Event"
+
+[node name="EventBody" type="Label" parent="ModalLayer/EventPanel/EventV"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Body"
+autowrap_mode = 3
+
+[node name="EventChoices" type="VBoxContainer" parent="ModalLayer/EventPanel/EventV"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AchPanel" type="PanelContainer" parent="ModalLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -240.0
+offset_right = 320.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AchV" type="VBoxContainer" parent="ModalLayer/AchPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AchTitle" type="Label" parent="ModalLayer/AchPanel/AchV"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "成就 / Achievements"
+
+[node name="AchGrid" type="GridContainer" parent="ModalLayer/AchPanel/AchV"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="AchClose" type="Button" parent="ModalLayer/AchPanel/AchV"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "✕"
+
+[node name="TrainPick" type="PanelContainer" parent="ModalLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -160.0
+offset_right = 220.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TrainV" type="VBoxContainer" parent="ModalLayer/TrainPick"]
+layout_mode = 2
+
+[node name="TrainTitle" type="Label" parent="ModalLayer/TrainPick/TrainV"]
+layout_mode = 2
+text = "培训谁？"
+
+[node name="TrainList" type="VBoxContainer" parent="ModalLayer/TrainPick/TrainV"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BailoutPanel" type="PanelContainer" parent="ModalLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -220.0
+offset_right = 300.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BailoutV" type="VBoxContainer" parent="ModalLayer/BailoutPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BailoutTitle" type="Label" parent="ModalLayer/BailoutPanel/BailoutV"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "资金告急！"
+
+[node name="BailoutBody" type="Label" parent="ModalLayer/BailoutPanel/BailoutV"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "发薪后现金见底。"
+autowrap_mode = 3
+
+[node name="BailoutChoices" type="VBoxContainer" parent="ModalLayer/BailoutPanel/BailoutV"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TitleScreen" type="ColorRect" parent="ModalLayer"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.09, 0.12, 0.92)
+
+[node name="TitleCenter" type="CenterContainer" parent="ModalLayer/TitleScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleV" type="VBoxContainer" parent="ModalLayer/TitleScreen/TitleCenter"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BrandZh" type="Label" parent="ModalLayer/TitleScreen/TitleCenter/TitleV"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.86, 1)
+theme_override_font_sizes/font_size = 42
+text = "回款日之前"
+horizontal_alignment = 1
+
+[node name="BrandEn" type="Label" parent="ModalLayer/TitleScreen/TitleCenter/TitleV"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.88, 1)
+theme_override_font_sizes/font_size = 20
+text = "Studio Cashflow"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="ModalLayer/TitleScreen/TitleCenter/TitleV"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.78, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "接项目、排人手、扛变更——别在回款前破产。"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TitleBtns" type="VBoxContainer" parent="ModalLayer/TitleScreen/TitleCenter/TitleV"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnStartFull" type="Button" parent="ModalLayer/TitleScreen/TitleCenter/TitleV/TitleBtns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+text = "开始经营（18 周）"
+
+[node name="BtnStartDemo" type="Button" parent="ModalLayer/TitleScreen/TitleCenter/TitleV/TitleBtns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+text = "试玩 DEMO（9 周）"
+
+[node name="BtnTitleLang" type="Button" parent="ModalLayer/TitleScreen/TitleCenter/TitleV/TitleBtns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 36)
+layout_mode = 2
+text = "Language / 语言"
+
+[node name="EndScreen" type="ColorRect" parent="ModalLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.07, 0.1, 0.88)
+
+[node name="EndCenter" type="CenterContainer" parent="ModalLayer/EndScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndPanel" type="PanelContainer" parent="ModalLayer/EndScreen/EndCenter"]
+custom_minimum_size = Vector2(520, 320)
+layout_mode = 2
+
+[node name="EndV" type="VBoxContainer" parent="ModalLayer/EndScreen/EndCenter/EndPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EndTitle" type="Label" parent="ModalLayer/EndScreen/EndCenter/EndPanel/EndV"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "本局结束"
+horizontal_alignment = 1
+
+[node name="EndBody" type="Label" parent="ModalLayer/EndScreen/EndCenter/EndPanel/EndV"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "原因"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EndStats" type="Label" parent="ModalLayer/EndScreen/EndCenter/EndPanel/EndV"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.85, 1)
+text = "统计"
+horizontal_alignment = 1
+
+[node name="EndBtns" type="HBoxContainer" parent="ModalLayer/EndScreen/EndCenter/EndPanel/EndV"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnAgain" type="Button" parent="ModalLayer/EndScreen/EndCenter/EndPanel/EndV/EndBtns"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "再玩一局"
+
+[node name="BtnTitle" type="Button" parent="ModalLayer/EndScreen/EndCenter/EndPanel/EndV/EndBtns"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "回标题"
+
+[node name="BtnWishlist" type="Button" parent="ModalLayer/EndScreen/EndCenter/EndPanel/EndV/EndBtns"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "愿望单"
